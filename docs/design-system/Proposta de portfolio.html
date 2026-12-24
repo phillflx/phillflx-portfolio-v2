@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposta de portfolio</title>
+<meta name="claude:search" content="Proposta de novo site de portfolio para Philipe Felix, engenheiro de software e dados. Página única em português e inglês com serviços, projetos, experiência e contato. Visual noturno em menta e rosa, com um painel interativo de linhas de eventos que mudam de cor quando alguém troca de celular.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..800&display=swap">
+<style>
+:root{color-scheme:dark;--night:#0c0a18;--raise:#1a1630;--line:#373154;--ink:#f3f5ff;--soft:#b6b1cf;--mint:#67ffe1;--pink:#ff62d8;--dark:#0b1a1a;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.6 Saira,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance}
+h1,h2{font-stretch:118%;letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:20px;top:14px;z-index:9;background:var(--mint);color:var(--dark);padding:10px 16px}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:0 var(--gut);min-height:64px;background:var(--night);border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;font-weight:600;font-stretch:112%;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+.top nav a{display:flex;align-items:center;min-height:64px;text-decoration:none;color:var(--soft);font-size:16px;border-block:3px solid transparent}
+.top nav a:hover{color:var(--ink)}
+.top nav a[aria-current]{color:var(--ink);border-bottom-color:var(--mint)}
+.lang{display:flex}
+.lang button{min-width:44px;min-height:44px;border:0;background:none;color:var(--soft);font:500 15px Saira,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--mint);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+.hero{display:grid;grid-template-rows:auto 1fr;min-height:calc(100svh - 65px)}
+.say{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:end;padding:clamp(32px,5.5vh,64px) var(--gut) clamp(24px,3.5vh,40px)}
+h1{font-size:clamp(2.7rem,7vw,6.6rem);line-height:1}
+.say p{max-width:46ch;color:var(--soft)}
+.say .tag{width:fit-content;margin-bottom:10px;color:var(--mint);font-size:16px;font-weight:500;line-height:1.35}
+.acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--mint);color:var(--dark);font-weight:600;text-decoration:none}
+.go:hover{background:var(--ink)}
+.txt{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:6px;text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.field{position:relative;display:flex;flex-direction:column}
+.plot{position:relative;flex:1;min-height:300px}
+.plot canvas{position:absolute;inset:0;width:100%;height:100%}
+.plot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.plot button{position:absolute;right:var(--gut);bottom:16px;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:var(--night);color:var(--ink);cursor:pointer}
+.plot button:hover{border-color:var(--mint);color:var(--mint)}
+.plot button svg{fill:currentColor}
+.plot:has(input:focus-visible){outline:3px solid var(--mint);outline-offset:-3px}
+
+.sec{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr);gap:28px clamp(28px,5vw,80px);padding:clamp(64px,9vw,128px) var(--gut) 0}
+.sec>header{align-self:start;position:sticky;top:104px}
+h2{font-size:clamp(1.9rem,3.1vw,2.9rem)}
+.sec>header p{margin-top:14px;color:var(--soft);max-width:32ch}
+
+.serv{border-top:1px solid var(--line)}
+.serv li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.serv h3{font-size:1.45rem}
+.serv p{color:var(--soft)}
+
+.work{padding:clamp(64px,9vw,128px) var(--gut) 0}
+.work>header{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:baseline;margin-bottom:32px}
+.work>header p{color:var(--soft);font-size:15px}
+.pic{background:var(--raise)}
+.pic svg{display:block;width:100%;height:auto}
+.pic text{font:500 17px Saira,sans-serif;fill:var(--ink)}
+.keys{position:relative;display:flex;justify-content:space-between;padding:20px 3.4% 8px;font-weight:500;line-height:1.25}
+.keys span:nth-child(1){color:var(--mint)}
+.keys span:nth-child(2){position:absolute;left:61.8%;translate:-50% 0}
+.keys span:nth-child(3){color:var(--pink);text-align:right}
+.lead h3{font-size:clamp(1.6rem,2.7vw,2.4rem);margin:28px 0 24px;max-width:24ch}
+.lead dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px)}
+.lead dt{font-weight:600;color:var(--mint)}
+.lead div:last-child dt{color:var(--pink)}
+.lead dd{color:var(--soft)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.proj h3{font-size:clamp(1.45rem,2.2vw,1.95rem);margin-bottom:14px}
+.proj p{color:var(--soft);max-width:52ch}
+.flip .pic{order:2}
+
+.jobs li{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:6px 32px;padding:0 0 48px 40px}
+.jobs li::before{content:"";position:absolute;left:0;top:8px;bottom:-8px;width:12px;background:repeating-linear-gradient(var(--mint) 0 3px,transparent 3px 9px)}
+.jobs li:last-child{padding-bottom:8px}
+.jobs li:last-child::before{bottom:0}
+.jobs .new{padding-top:44px}
+.jobs .new::after{content:"";position:absolute;top:0;left:40px;right:0;border-top:2px dotted var(--soft)}
+.jobs h3{font-size:1.45rem}
+.jobs h3+p{margin:2px 0 10px;font-weight:600;color:var(--mint)}
+.jobs li>p{font-variant-numeric:tabular-nums}
+.jobs div>p:last-child{color:var(--soft);max-width:60ch}
+
+.end{margin-top:clamp(72px,10vw,144px);background:var(--mint);color:var(--dark);padding:clamp(48px,7vw,104px) var(--gut) 28px}
+.end :focus-visible{outline-color:var(--dark)}
+.end h2{font-size:clamp(2.3rem,6.2vw,5.6rem);max-width:14ch}
+.end ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin-top:clamp(32px,5vw,72px)}
+.end li a{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;align-items:baseline;padding:18px 0;border-top:2px solid var(--dark);text-decoration:none;font-size:1.1rem}
+.end li a:hover span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.end li b{font-weight:600}
+.end li span{overflow-wrap:anywhere}
+.end footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center;margin-top:48px;font-size:15px}
+.end footer a{display:flex;align-items:center;min-height:44px;text-underline-offset:5px}
+
+@media(max-width:860px){
+ .say,.sec,.proj{grid-template-columns:minmax(0,1fr)}
+ .say{align-items:start}
+ .sec>header{position:static}
+ .flip .pic{order:0}
+ .lead dl{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .keys{font-size:14px}
+ .top{flex-wrap:wrap;gap:0 16px;padding-top:4px}
+ .top nav{order:3;width:100%;justify-content:space-between}
+ .top nav a{min-height:44px;font-size:15px}
+ html{scroll-padding-top:116px}
+ .serv li,.jobs li,.end ul{grid-template-columns:minmax(0,1fr)}
+ .plot{min-height:260px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#servicos" data-i="skip">Ir para o conteúdo</a>
+<div class="top">
+ <a class="brand" href="#inicio">Philipe Felix</a>
+ <nav aria-label="Navegação principal">
+  <a href="#servicos" data-i="nServ">Serviços</a>
+  <a href="#projetos" data-i="nProj">Projetos</a>
+  <a href="#experiencia" data-i="nExp">Experiência</a>
+  <a href="#contato" data-i="nCont">Contato</a>
+ </nav>
+ <div class="lang" role="group" aria-label="Idioma / Language">
+  <button id="pt" aria-pressed="true" aria-label="Português">PT</button>
+  <button id="en" aria-pressed="false" aria-label="English">EN</button>
+ </div>
+</div>
+<main>
+<section class="hero" id="inicio">
+ <div class="say">
+  <div>
+   <p class="tag" data-i="role">Engenheiro de Software e de Dados</p>
+   <h1>Philipe Felix</h1>
+  </div>
+  <div>
+   <p data-i="intro">Mais de 15 anos de experiência em arquitetura cloud-native, pipelines de ETL e liderança técnica. Disponível para projetos selecionados.</p>
+   <div class="acts"><a class="go" href="#contato" data-i="talk">Vamos conversar</a><a class="txt" href="#projetos" data-i="see">Ver projetos</a></div>
+  </div>
+ </div>
+ <div class="field">
+  <div class="plot"><canvas id="cv" aria-hidden="true"></canvas><input id="time" type="range" min="0" max="1000" value="700" aria-label="Avançar no tempo"><button id="play" type="button" aria-label="Pausar animação"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"></svg></button></div>
+ </div>
+</section>
+
+<section class="sec" id="servicos">
+ <header><h2 data-i="nServ">Serviços</h2><p data-i="servP">Do dado bruto ao produto no ar, com quem já liderou esse caminho.</p></header>
+ <ul class="serv" id="servList"></ul>
+</section>
+
+<section class="work" id="projetos">
+ <header><h2 data-i="projH">Trabalhos selecionados</h2><p data-i="projP">As imagens são ilustrações, não telas dos produtos.</p></header>
+ <article class="lead">
+  <figure class="pic"><p class="keys" id="keys"></p><svg id="trace" viewBox="0 70 1200 290" role="img" aria-label="Linha de eventos de uma pessoa que muda de cor no momento em que ela troca de celular"></svg></figure>
+  <h3 data-i="p1">Plataforma de inteligência para troca de dispositivos</h3>
+  <dl>
+   <div><dt data-i="d1">Desafio</dt><dd data-i="t1">Descobrir quando alguém trocou de celular a partir de registros de eventos e tráfego de rede.</dd></div>
+   <div><dt data-i="d2">Meu papel</dt><dd data-i="t2">Liderei a iniciativa de ciência de dados que criou a metodologia de identificação para a UOL.</dd></div>
+   <div><dt data-i="d3">Resultado</dt><dd data-i="t3">Três anos consecutivos de contratos com uma grande empresa de eletrônicos.</dd></div>
+  </dl>
+ </article>
+ <article class="proj">
+  <figure class="pic"><svg viewBox="0 0 600 420" aria-hidden="true">
+   <g transform="translate(48 56)"><rect width="236" height="364" fill="#2a2448"/><rect x="24" y="28" width="150" height="16" fill="#f3f5ff"/><rect x="24" y="54" width="100" height="16" fill="#f3f5ff"/><g fill="#6d6694"><rect x="24" y="94" width="188" height="7"/><rect x="24" y="112" width="176" height="7"/><rect x="24" y="130" width="188" height="7"/><rect x="24" y="148" width="120" height="7"/></g><rect y="184" width="236" height="180" fill="#67ffe1"/><path d="M106 254v-14a12 12 0 0 1 24 0v14" fill="none" stroke="#0b1a1a" stroke-width="6"/><rect x="96" y="254" width="44" height="34" fill="#0b1a1a"/><rect x="48" y="310" width="140" height="28" fill="#0b1a1a"/></g>
+   <g transform="translate(316 56)"><rect width="236" height="364" fill="#2a2448"/><rect x="24" y="28" width="150" height="16" fill="#f3f5ff"/><rect x="24" y="54" width="100" height="16" fill="#f3f5ff"/><g fill="#6d6694"><rect x="24" y="94" width="188" height="7"/><rect x="24" y="112" width="176" height="7"/><rect x="24" y="130" width="188" height="7"/><rect x="24" y="148" width="160" height="7"/><rect x="24" y="166" width="188" height="7"/><rect x="24" y="184" width="172" height="7"/><rect x="24" y="202" width="188" height="7"/><rect x="24" y="220" width="96" height="7"/></g><rect y="272" width="236" height="92" fill="#ff62d8"/><rect x="24" y="304" width="84" height="28" fill="#0b1a1a"/><rect x="124" y="304" width="88" height="28" fill="none" stroke="#0b1a1a" stroke-width="3"/></g>
+   <text x="48" y="38" data-i="ga">Público A</text><text x="316" y="38" data-i="gb">Público B</text></svg></figure>
+  <div><h3 data-i="p2">UOL Tag Manager e PayUOL</h3><p data-i="s2">Criei ferramentas de gestão de recursos publicitários, monitoramento e remarketing para a UOL, além do PayUOL, uma solução de paywall para páginas da UOL com testes segmentados.</p></div>
+ </article>
+ <article class="proj flip">
+  <figure class="pic"><svg viewBox="0 0 600 420" aria-hidden="true">
+   <defs><clipPath id="ph"><rect x="186" y="44" width="228" height="376"/></clipPath></defs>
+   <path d="M170 420V52a28 28 0 0 1 28-28h204a28 28 0 0 1 28 28v368z" fill="#373154"/>
+   <g clip-path="url(#ph)"><rect x="186" y="44" width="228" height="376" fill="#120f22"/><g fill="none" stroke="#67ffe1" stroke-width="2"><circle cx="300" cy="250" r="52"/><circle cx="300" cy="250" r="104" opacity=".55"/><circle cx="300" cy="250" r="156" opacity=".28"/></g><circle cx="300" cy="250" r="12" fill="#67ffe1"/>
+   <g fill="#ff62d8"><path id="pin" d="M338 224c-13-17-20-26-20-36a20 20 0 0 1 40 0c0 10-7 19-20 36z"/><use href="#pin" x="-92" y="-22"/><use href="#pin" x="-70" y="112"/></g><g fill="#6d6694"><use href="#pin" x="42" y="-74"/><use href="#pin" x="40" y="140"/></g><g fill="#120f22"><circle cx="338" cy="188" r="7"/><circle cx="246" cy="166" r="7"/><circle cx="268" cy="300" r="7"/></g></g></svg></figure>
+  <div><h3 data-i="p3">Aplicativo Veja São Paulo</h3><p data-i="s3">Desenvolvi um aplicativo híbrido para a Editora Abril que recomenda estabelecimentos com base na localização do usuário.</p></div>
+ </article>
+</section>
+
+<section class="sec" id="experiencia">
+ <header><h2 data-i="nExp">Experiência</h2><p data-i="expP">Comecei no desenvolvimento web em 2011 e cheguei à liderança técnica na UOL.</p></header>
+ <ol class="jobs" id="jobs"></ol>
+</section>
+</main>
+
+<section class="end" id="contato">
+ <h2 data-i="endH">Vamos tirar seu projeto do papel.</h2>
+ <ul>
+  <li><a href="mailto:philipe.felixdossantos@gmail.com"><b data-i="mail">E-mail</b><span>philipe.felixdossantos@gmail.com</span></a></li>
+  <li><a href="https://wa.me/5511995748250" target="_blank" rel="noreferrer"><b>WhatsApp</b><span>+55 11 99574-8250</span></a></li>
+  <li><a href="https://www.linkedin.com/in/philipefelix/" target="_blank" rel="noreferrer"><b>LinkedIn</b><span>in/philipefelix</span></a></li>
+  <li><a href="https://github.com/phillflx" target="_blank" rel="noreferrer"><b>GitHub</b><span>phillflx</span></a></li>
+ </ul>
+ <footer><span>© 2026 Philipe Felix</span><a href="#inicio" data-i="up">Voltar ao topo</a></footer>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const EN={skip:'Skip to content',nServ:'Services',nProj:'Projects',nExp:'Experience',nCont:'Contact',
+role:'Software and Data Engineer',
+intro:'15+ years of experience in cloud-native architecture, ETL pipelines and technical leadership. Available for select projects.',
+talk:'Let’s talk',see:'See projects',
+servP:'From raw data to a live product, with someone who has led the way there.',projH:'Selected work',projP:'Images are illustrations, not product screens.',
+p1:'Device upgrade intelligence platform',d1:'Challenge',t1:'Find out when someone switched phones from event logs and network traffic.',d2:'My role',t2:'I led the data science initiative that created the identification methodology for UOL.',d3:'Result',t3:'Three consecutive years of contracts with a major consumer electronics company.',
+ga:'Audience A',gb:'Audience B',p2:'UOL Tag Manager and PayUOL',s2:'I built advertising resource management, tracking and retargeting tools for UOL, along with PayUOL, a paywall solution across UOL pages with segmented testing.',
+p3:'Veja São Paulo app',s3:'I developed a hybrid mobile app for Editora Abril that recommends places based on the user’s location.',
+expP:'I started in web development in 2011 and grew into technical leadership at UOL.',endH:'Let’s make your project real.',mail:'Email',up:'Back to top'};
+const PT={}; all('[data-i]').forEach(e=>PT[e.dataset.i]=e.textContent);
+const serv={pt:[['Engenharia de dados','Pipelines de dados e ETL na AWS e no Google Cloud, da ingestão com Apache Airflow a conjuntos de dados prontos para análise no BigQuery e no Amazon Athena.'],['Back-end e APIs','APIs REST e microsserviços em Python, Java e Node.js, desenvolvidos com Docker, Kubernetes e pipelines de CI/CD.'],['Desenvolvimento web','Aplicações web responsivas com JavaScript, TypeScript, React, Vue.js e ferramentas modernas de front-end.'],['Engenharia de IA','Integração de LLMs, RAG, fine-tuning e orquestração de agentes para soluções de IA generativa.'],['Liderança técnica','Decisões de arquitetura, prototipagem e mentoria para equipes de engenharia.']],
+en:[['Data engineering','Data pipelines and ETL on AWS and Google Cloud, from ingestion with Apache Airflow to analytics-ready datasets in BigQuery and Amazon Athena.'],['Back end and APIs','REST APIs and microservices in Python, Java and Node.js, built with Docker, Kubernetes and CI/CD pipelines.'],['Web development','Responsive web applications built with JavaScript, TypeScript, React, Vue.js and modern front-end tooling.'],['AI engineering','Integration of LLMs, RAG, fine-tuning and agent orchestration for generative AI solutions.'],['Technical leadership','Architecture decisions, prototyping and mentoring for engineering teams.']]};
+/* Fonte: currículos dev-br e dev-en. Uma linha pontilhada separa as empresas. */
+const jobs={pt:[
+['jan 2023 a abr 2026','Tech Lead','UOL','Liderei a equipe de desenvolvimento, defini arquitetura e boas práticas e conduzi revisões de código. Também padronizei processos e apoiei o crescimento técnico do time.'],
+['jan 2021 a jan 2023','Engenheiro de Dados','UOL','Desenvolvi pipelines e serviços de dados em nuvem, com foco em confiabilidade e automação.'],
+['set 2018 a ago 2021','Engenheiro de Software','UOL','Desenvolvi e mantive aplicações web e APIs para portais de grande audiência, com JavaScript, Vue.js, Node.js e Java, em sistemas com bancos relacionais.'],
+['out 2015 a ago 2018','Webmaster','UOL','Desenvolvi e otimizei páginas e funcionalidades web com foco em desempenho.'],
+['fev 2013 a out 2015','Desenvolvedor e Webmaster Júnior','Editora Abril e Abril Mídia','Desenvolvi e mantive sites e publicações digitais.'],
+['jun 2011 a jan 2013','Desenvolvedor Web','Speedy Officer do Brasil','Desenvolvi soluções web para clientes.']],
+en:[
+['Jan 2023 to Apr 2026','Tech Lead','UOL','I led the development team, defined architecture and best practices, and ran code reviews. I also standardized processes and supported the team’s technical growth.'],
+['Jan 2021 to Jan 2023','Data Engineer','UOL','I developed cloud-based data pipelines and services, focusing on reliability and automation.'],
+['Sep 2018 to Aug 2021','Software Engineer','UOL','I developed and maintained web applications and APIs for high-audience portals, using JavaScript, Vue.js, Node.js and Java on systems backed by relational databases.'],
+['Oct 2015 to Aug 2018','Webmaster','UOL','I developed and optimized web pages and features with a focus on performance.'],
+['Feb 2013 to Oct 2015','Junior Developer and Webmaster','Editora Abril and Abril Mídia','I developed and maintained websites and digital publications.'],
+['Jun 2011 to Jan 2013','Web Developer','Speedy Officer do Brasil','I developed web solutions for clients.']]};
+const old={pt:['Celular anterior','Troca','Celular novo'],en:['Previous phone','Switch','New phone']};
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+
+const big=Array.from({length:150},(_,i)=>({x:40+i*7.5+rnd()*4,h:22+Math.pow(rnd(),2)*150}));
+function trace(l){
+ const cut=742,t=old[l];
+ $('#trace').innerHTML=big.filter(b=>Math.abs(b.x-cut)>16).map(b=>`<rect x="${b.x.toFixed(1)}" y="${(205-b.h/2).toFixed(1)}" width="3.4" height="${b.h.toFixed(1)}" fill="var(${b.x<cut?'--mint':'--pink'})"/>`).join('')
+ +`<path d="M${cut} 74V336" stroke="#f3f5ff" stroke-width="3"/>`;
+ $('#keys').innerHTML=t.map(x=>`<span>${x}</span>`).join('');
+}
+function lang(l){
+ const d=l==='en'?EN:PT;
+ document.documentElement.lang=l==='en'?'en':'pt-BR';
+ all('[data-i]').forEach(e=>e.textContent=d[e.dataset.i]);
+ $('#servList').innerHTML=serv[l].map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
+ $('#jobs').innerHTML=jobs[l].map((j,i,a)=>`<li${i&&a[i-1][2]!==j[2]?' class="new"':''}><p>${j[0]}</p><div><h3>${j[1]}</h3><p>${j[2]}</p><p>${j[3]}</p></div></li>`).join('');
+ for(const b of ['pt','en'])$('#'+b).setAttribute('aria-pressed',b===l);
+ $('#time').setAttribute('aria-label',l==='en'?'Move through time':'Avançar no tempo');
+ trace(l);
+ try{localStorage.setItem('lang',l)}catch{}
+}
+$('#pt').onclick=()=>lang('pt'); $('#en').onclick=()=>lang('en');
+let first='pt'; try{first=localStorage.getItem('lang')||'pt'}catch{} lang(first==='en'?'en':'pt');
+
+/* Painel: cada linha tem eventos; a cor muda no instante da troca. */
+const cv=$('#cv'),g=cv.getContext('2d'),R=30;
+const rows=Array.from({length:R},(_,i)=>{
+ const wave=.5+.27*Math.sin(i/R*Math.PI*1.7+.5)+(rnd()-.5)*.13;
+ return{swap:i%7===3?2:wave,ev:Array.from({length:230},(_,k)=>({x:(k+rnd()*.9)/230,h:.16+Math.pow(rnd(),2.4)*.84})).filter(e=>rnd()>.16&&Math.sin(e.x*(20+i%5*7)+i)>-.86)}});
+/* Duas camadas prontas (revelada e futura); cada quadro só copia as partes. */
+const lit=document.createElement('canvas'),dim=document.createElement('canvas');
+let t=.3,ghost=0;
+function layer(c,w,h,d,on){
+ c.width=cv.width;c.height=cv.height;
+ const g=c.getContext('2d');g.scale(d,d);
+ const rh=h/R,bw=Math.max(1.6,w/620),skip=w<700?2:1;
+ rows.forEach((r,i)=>{
+  const y=(i+.5)*rh;
+  r.ev.forEach((e,k)=>{
+   if(k%skip||Math.abs(e.x-r.swap)<.007)return;
+   g.fillStyle=!on?'#2b2547':e.x<r.swap?'#67ffe1':'#ff62d8';
+   const eh=Math.max(2,e.h*rh*.86);g.fillRect(e.x*w,y-eh/2,bw,eh)});
+  if(on){g.fillStyle='#f3f5ff';g.fillRect(r.swap*w-1,y-rh*.48,2.5,rh*.96)}
+ });
+}
+function size(){
+ const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);
+ if(!w||!h)return;
+ cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+ layer(lit,w,h,d,true);layer(dim,w,h,d,false);draw();
+}
+function draw(){
+ const W=cv.width,H=cv.height,d=W/cv.clientWidth,x=Math.round(t*W);
+ if(!lit.width||!W)return;
+ g.clearRect(0,0,W,H);
+ if(x>0)g.drawImage(lit,0,0,x,H,0,0,x,H);
+ if(x<W){
+  g.drawImage(dim,x,0,W-x,H,x,0,W-x,H);
+  if(ghost>0){g.globalAlpha=ghost;g.drawImage(lit,x,0,W-x,H,x,0,W-x,H);g.globalAlpha=1}
+ }
+ g.fillStyle='#f3f5ff';g.fillRect(x-d,0,2*d,H);
+ g.beginPath();g.moveTo(x-10*d,0);g.lineTo(x+10*d,0);g.lineTo(x,13*d);g.fill();
+}
+const ro=new ResizeObserver(size);ro.observe(cv);
+
+/* Uma passada leva 12 s e recomeça; o que já foi revelado se apaga em 0,8 s.
+   Ao arrastar ou usar as setas, a animação espera 3 s e segue do ponto escolhido. */
+const PASS=12000,slider=$('#time'),btn=$('#play');
+let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,seen=true,held=false,wait=0,last=0,raf=0;
+if(!playing)t=.7;
+slider.value=t*1000;
+function step(now){
+ raf=0;if(!playing||!seen)return;
+ const dt=Math.min(100,now-(last||now));last=now;
+ if(!held&&now>wait){
+  t+=dt/PASS;if(t>=1){t=0;ghost=1}
+  ghost=Math.max(0,ghost-dt/800);
+  slider.value=t*1000;draw();
+ }
+ raf=requestAnimationFrame(step);
+}
+function go(){if(playing&&seen&&!raf){last=0;raf=requestAnimationFrame(step)}}
+function label(){
+ const en=document.documentElement.lang==='en';
+ btn.setAttribute('aria-label',playing?(en?'Pause animation':'Pausar animação'):(en?'Play animation':'Iniciar animação'));
+ btn.firstElementChild.innerHTML=playing?'<path d="M5 3h4v14H5zM11 3h4v14h-4z"/>':'<path d="M5 3l12 7-12 7z"/>';
+}
+btn.onclick=()=>{playing=!playing;wait=0;label();go()};
+slider.addEventListener('input',()=>{t=slider.value/1000;ghost=0;wait=performance.now()+3000;draw()});
+slider.addEventListener('pointerdown',()=>{held=true});
+for(const e of ['pointerup','pointercancel'])addEventListener(e,()=>{if(held){held=false;wait=performance.now()+3000}});
+const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;go()});io.observe(cv);
+for(const b of ['pt','en'])$('#'+b).addEventListener('click',label);
+label();go();
+const links=all('.top nav a'),secs=links.map(a=>$(a.getAttribute('href')));
+const mark=()=>{const y=innerHeight*.4;let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)cur=i});
+ if(scrollY+innerHeight>document.documentElement.scrollHeight-4)cur=secs.length-1;
+ links.forEach((a,i)=>i===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
+}
+</script>
+</body>
+</html>
