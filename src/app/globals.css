@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-night: #0c0a18;
+  --color-raise: #1a1630;
+  --color-line: #373154;
+  --color-ink: #f3f5ff;
+  --color-soft: #6b61cf;
+  --color-mint: #67ffe1;
+  --color-pink: #ff62d8;
+  --color-dark: #0b1a1a;
+
+  --spacing-gut: max(5vw, 20px);
+  --breakpoint-wide: 861px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-saira), "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 116px;
+  }
+
+  body {
+    background: var(--color-night);
+    color: var(--color-ink);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-mint);
+    outline-offset: 4px;
+  }
+
+  @media (width >= 40rem) {
+    html { scroll-padding-top: 84px; }
+    body { font-size: 17px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
 }
